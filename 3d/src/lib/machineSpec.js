@@ -1,0 +1,78 @@
+/**
+ * Exact SolidWorks CAD assembly constants & kinematic limits matching build_pcb_tester_cad.py.
+ * All coordinates in millimeters inside SolidWorks assembly space (X right, Y horizontal stage, Z up).
+ */
+
+export const MACHINE = {
+	LEAD_PITCH_MM: 20.0,
+	Z_IDLE_MM: 52.0,
+	Z_MIN_MM: 50.5,
+	Z_MAX_MM: 110.0,
+	Z_CONTACT_MM: 51.0, // Upper 8x8 male pins (zCarr - 17.4) touch clean lower PCB top (32.0 + 1.6 = 33.6)
+
+	Y_CENTER_MM: 0.0,
+	Y_MIN_MM: -12.0, // Left limit (bed front = -47.0, 110mm from end cap)
+	Y_MAX_MM: 26.0, // Right limit (bed front = -9.0, 72mm from end cap)
+
+	SERVO_MIN_DEG: -180,
+	SERVO_MAX_DEG: 180,
+
+	LIFT_MAX_MM: 30.0, // 07b magnetic quick-release vertical lift travel
+	PLATE_THICKNESS_MM: 3.0, // Laser-cut 3mm sheet
+	DUT_THICKNESS_MM: 1.6,
+	DUT_HEADER_HEIGHT_MM: 0.0, // Clean downside PCB (no header mounted on downside)
+	TESTER_HEADER_HEIGHT_MM: 9.0, // 2.5mm plastic shroud + 6.5mm 8x8 male pins pointing down on upper PCB
+	CLAMP_SHOULDER_MM: 4.5, // 09_Universal_PCB_Clamp step location
+	CLAMP_HEIGHT_MM: 3.6,
+
+	// Stationary component coordinates in SW frame (mm)
+	POS: {
+		V_SCREW: [0, 0, 26.0],
+		TOP_CAP: [0, 0, 135.0],
+		TOP_BRG: [0, 0, 139.8],
+		V_MOTOR: [0, 0, 24.0],
+
+		H_SCREW: [80.0, -47.0, 17.0],
+		H_MOTOR: [80.0, -52.0, 17.0],
+		H_CAP: [80.0, 63.0, 6.0],
+		H_BRG: [80.0, 67.8, 17.0],
+
+		BED_X: 80.0,
+		BED_Z: 17.0,
+		PLATE_Z: 29.0,
+		SERVO_Z_REL: 10.0, // relative to carriage (62 - 52)
+		HOLDER_Z_REL: -6.8, // relative to carriage (45.2 - 52)
+		TESTER_Z_REL: -1.6 // relative to holder (43.6 - 45.2)
+	},
+
+	// Magnet & diamond locating coordinates on 07a / 07b parting plane (relative to X=80, Y=0)
+	MAGNET_XY: [
+		[-18.0, -15.0],
+		[18.0, 15.0]
+	],
+	PIN_XY: [
+		[18.0, -15.0],
+		[-18.0, 15.0]
+	]
+};
+
+export const PCB_PRESETS = [
+	{ id: '22x22', label: '22×22 Sq', w: 22, h: 22 },
+	{ id: '30x30', label: '30×30 Sq', w: 30, h: 30 },
+	{ id: '30x45', label: '30×45 Rect', w: 30, h: 45 },
+	{ id: '45x50', label: '45×50 Std', w: 45, h: 50 },
+	{ id: '50x50', label: '50×50 Max', w: 50, h: 50 }
+];
+
+export const PART_CATALOG = [
+	{ code: '01', name: 'Base Motor & Column Frame', method: '3D Print (FDM)', qty: 1 },
+	{ code: '02', name: 'Quad Helical Lead Screw (Z)', method: '3D Print (FDM)', qty: 1 },
+	{ code: '03', name: 'Tester Carriage Arm', method: '3D Print (FDM)', qty: 1 },
+	{ code: '04', name: 'Top Bearing Cap', method: '3D Print (FDM)', qty: 1 },
+	{ code: '05', name: 'Rotating PCB Holder', method: '3D Print (FDM)', qty: 1 },
+	{ code: '06', name: 'Horizontal Lead Screw (Y)', method: '3D Print (FDM)', qty: 1 },
+	{ code: '07a', name: 'Magnetic Slider Base', method: '3D Print (FDM)', qty: 1 },
+	{ code: '07b', name: 'Removable PCB Plate (3mm)', method: 'Laser Cut (DXF)', qty: 1 },
+	{ code: '08', name: 'Horizontal End Cap', method: '3D Print (FDM)', qty: 1 },
+	{ code: '09', name: 'Universal PCB Clamp', method: '3D Print (FDM)', qty: 4 }
+];
